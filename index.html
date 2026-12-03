@@ -29,12 +29,12 @@
     // Ảnh mẫu ở mục "Những tấm ảnh đã được giữ lại" (4–6 ảnh).
     // before/after để trống = dùng ảnh minh họa. Có ảnh thật thì ghi đường dẫn.
     gallery: [
-      { title: "Chân dung đen trắng 1983", note: "Gói Hồi Sinh", before: "img/hero-truoc.jpg", after: "img/hero-sau.jpg", look: "" },
-      { title: "Ảnh hiệu xưa nứt gãy, lên màu", note: "Gói Hồi Sinh", before: "img/mau-ngua-truoc.jpg", after: "img/mau-ngua-sau.jpg", look: "" },
-      { title: "Ảnh màu phai, thiếu sáng", note: "Gói Nét",     before: "img/mau-capdoi-truoc.jpg", after: "img/mau-capdoi-sau.jpg", look: "" },
-      { title: "Ảnh thờ trắng đen", note: "Gói Gia Bảo",    before: "", after: "", look: "v-heavy v-ink" },
-      { title: "Ảnh chụp hiệu xưa", note: "Gói Nét",        before: "", after: "", look: "v-flip v-light v-ink" },
-      { title: "Ảnh hỏng nặng", note: "Gói Gia Bảo",        before: "", after: "", look: "v-heavy v-flip" }
+      { title: "Chân dung đen trắng 1983", note: "Mức Hỏng Nhiều", before: "img/hero-truoc.jpg", after: "img/hero-sau.jpg", look: "" },
+      { title: "Ảnh hiệu xưa nứt gãy, lên màu", note: "Mức Hỏng Nhiều", before: "img/mau-ngua-truoc.jpg", after: "img/mau-ngua-sau.jpg", look: "" },
+      { title: "Ảnh màu phai, thiếu sáng", note: "Mức Hỏng Nhẹ",     before: "img/mau-capdoi-truoc.jpg", after: "img/mau-capdoi-sau.jpg", look: "" },
+      { title: "Ảnh thờ trắng đen", note: "Ảnh Thờ Trọn Gói",    before: "", after: "", look: "v-heavy v-ink" },
+      { title: "Ảnh chụp hiệu xưa", note: "Mức Hỏng Nhẹ",        before: "", after: "", look: "v-flip v-light v-ink" },
+      { title: "Ảnh hỏng nặng", note: "Ảnh Thờ Trọn Gói",        before: "", after: "", look: "v-heavy v-flip" }
     ]
   };
 </script>
@@ -103,8 +103,8 @@
 
   /* ---------- Before/After slider (component dùng lại) ---------- */
   .ba{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#d9cdb8;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;--pos:50%}
-  .ba-layer{position:absolute;inset:0}
-  .ba-layer img,.ba-layer svg{width:100%;height:100%;object-fit:cover}
+  .ba-layer{position:absolute;inset:0;overflow:hidden}
+  .ba-layer img,.ba-layer svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .ba-overlay{position:absolute;inset:0}
   .ba-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
   .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#FFF8EC;box-shadow:0 0 0 1px rgba(43,33,24,.18);pointer-events:none}
@@ -113,7 +113,11 @@
   .ba-knob svg{width:26px;height:26px}
   .ba-tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(43,33,24,.72);color:#FFF8EC;pointer-events:none}
   .ba-tag.l{left:14px}.ba-tag.r{right:14px;background:rgba(163,59,46,.88)}
-  .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;pointer-events:none}
+  .ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;background:transparent;cursor:ew-resize;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+  .ba-range::-webkit-slider-runnable-track{background:transparent;border:0}
+  .ba-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:54px;height:100%;background:transparent;border:0}
+  .ba-range::-moz-range-track{background:transparent;border:0}
+  .ba-range::-moz-range-thumb{width:54px;height:100%;background:transparent;border:0;border-radius:0}
   .ba-range:focus-visible + .ba-knob{outline:3px solid var(--brass);outline-offset:3px}
   .ba-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(255,248,236,.92);color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap;pointer-events:none;transition:opacity .4s}
   .ba.touched .ba-hint{opacity:0}
@@ -448,7 +452,7 @@
       <div class="hero-copy">
         <span class="eyebrow">Phục chế ảnh cũ · ảnh thờ</span>
         <h1>Ảnh cũ mờ tới đâu, <em>mặt người thân vẫn là người thân.</em></h1>
-        <p class="lede">Tấm ảnh ông bà chụp ở hiệu ảnh năm nào, giờ ố vàng, gãy nếp, rách mất một góc. Chúng tôi làm lại cho rõ, rồi soát từng nét mắt, mũi, miệng để người trong ảnh vẫn đúng là người cả nhà còn nhớ. Bạn gửi ảnh qua Zalo, <span data-site="turnaround">24-48 giờ</span> sau có file đem in được.</p>
+        <p class="lede">Tấm ảnh ông bà chụp ở hiệu ảnh năm nào, giờ ố vàng, gãy nếp, rách mất một góc. Bên em làm sạch, vá lại chỗ hỏng, rồi soát từng nét mắt, mũi, miệng bằng tay — để người trong ảnh vẫn đúng là người cả nhà còn nhớ. Gia đình gửi ảnh qua Zalo, <span data-site="turnaround">24-48 giờ</span> sau có file đem in được.</p>
         <div class="cta-row">
           <a class="btn btn-primary js-zalo" href="#" data-msg="Chào Hoài Ảnh, tôi muốn gửi ảnh nhờ báo giá phục chế.">
             <svg aria-hidden="true"><use href="#i-chat"/></svg>Gửi ảnh qua Zalo
@@ -456,9 +460,9 @@
           <a class="btn btn-ghost" href="#bang-gia">Xem bảng giá</a>
         </div>
         <ul class="assure">
-          <li><svg aria-hidden="true"><use href="#i-eye"/></svg><span>Xem bản thử trước, <b>ưng rồi mới trả đủ</b>.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Chỗ nào chưa giống, chúng tôi sửa lại, không lấy thêm tiền.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Nhận file qua Zalo sau <span data-site="turnaround">24-48 giờ</span>.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-eye"/></svg><span>Xem bản thử trước, <b>ưng rồi mới cọc</b>.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Chưa giống thì <b>sửa đến khi ưng</b>, không tính thêm phí.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Mục tiêu là <b>giống người trong ảnh</b> — không sửa cho đẹp hơn người thật.</span></li>
         </ul>
       </div>
 
@@ -491,17 +495,17 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="orn" aria-hidden="true"><svg><use href="#i-lotus"/></svg></div>
-        <h2>Ba điều chúng tôi hứa với gia đình bạn</h2>
-        <p>Máy làm sạch ảnh nhanh lắm, nhưng ông bà mình trông thế nào thì chỉ người trong nhà biết. Nên người duyệt cuối cùng luôn là bạn.</p>
+        <h2>Ba cam kết của Hoài Ảnh</h2>
+        <p>Máy làm sạch ảnh thì nhanh, nhưng ông bà mình trông thế nào thì chỉ người trong nhà mới biết. Nên người duyệt cuối cùng luôn là gia đình.</p>
       </div>
       <div class="promise-grid">
         <div class="vows">
-          <div class="vow"><div><h3>Xem bản thử rồi mới trả đủ</h3><p>Chúng tôi gửi bản thử có đóng dấu mờ qua Zalo. Bạn xem kỹ, đưa cả nhà cùng xem. Ưng rồi mới trả nốt và nhận file gốc.</p></div></div>
-          <div class="vow"><div><h3>Chưa giống thì sửa tới khi giống</h3><p>Đôi mắt hơi khác, khóe miệng chưa đúng, mái tóc không giống ngày xưa, bạn cứ nói. Sửa bao nhiêu lần cũng không tính thêm.</p></div></div>
-          <div class="vow"><div><h3>Không ưng thì không trả phần còn lại</h3><p>Sửa rồi mà bạn vẫn thấy chưa phải người nhà mình, bạn không phải trả phần còn lại.</p></div></div>
+          <div class="vow"><div><h3>Đúng gương mặt</h3><p>Công nghệ chỉ để làm sạch, làm nét. Mắt, mũi, miệng, nốt ruồi, nếp nhăn giữ đúng ảnh gốc, có người kiểm tra từng tấm. Tuổi tác, kiểu tóc cũng giữ nguyên — không trẻ hóa, không làm đẹp thêm.</p></div></div>
+          <div class="vow"><div><h3>Sửa đến khi ưng</h3><p>Đôi mắt hơi khác, khóe miệng chưa đúng, mái tóc không giống ngày xưa — gia đình cứ nói. Bên em sửa tiếp, bao nhiêu lần cũng không tính thêm phí.</p></div></div>
+          <div class="vow"><div><h3>Cọc sau khi duyệt</h3><p>Gia đình xem bản thử có đóng dấu mờ qua Zalo trước. Ưng rồi mới cọc 50%, phần còn lại trả khi nhận file. Không ưng thì không phải trả phần còn lại.</p></div></div>
         </div>
         <aside class="checklist" aria-labelledby="ck-title">
-          <h3 id="ck-title">Những chỗ chúng tôi soát trên từng gương mặt</h3>
+          <h3 id="ck-title">Những chỗ bên em soát trên từng gương mặt</h3>
           <p>Trước khi gửi bản thử, người làm đặt ảnh mới cạnh ảnh gốc và so từng chỗ:</p>
           <ul>
             <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Mắt</b><span>Mí mắt, khoảng cách hai mắt, ánh nhìn</span></div></li>
@@ -521,13 +525,13 @@
       <div class="sec-head">
         <div class="orn" aria-hidden="true"><svg><use href="#i-lotus"/></svg></div>
         <h2>Bốn bước, làm hết qua Zalo</h2>
-        <p>Bạn ngồi ở nhà, dùng chiếc điện thoại là gửi được. Ảnh gốc vẫn nằm yên trong album của gia đình.</p>
+        <p>Gia đình ngồi ở nhà, dùng chiếc điện thoại là gửi được. Ảnh gốc vẫn nằm yên trong album của gia đình.</p>
       </div>
       <ol class="steps">
-        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-send"/></svg></div><div><span class="step-no">Bước 1</span><h3>Gửi ảnh qua Zalo</h3><p>Chụp hoặc scan tấm ảnh, kể vài dòng về người trong ảnh.</p></div></li>
-        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-tag"/></svg></div><div><span class="step-no">Bước 2</span><h3>Nhận báo giá, cọc <span data-site="deposit">50%</span></h3><p>Chúng tôi xem ảnh hỏng tới đâu, báo gói nào và bao lâu thì xong.</p></div></li>
-        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-eye"/></svg></div><div><span class="step-no">Bước 3</span><h3>Xem bản thử</h3><p>Bản thử có dấu mờ. Bạn góp ý tới khi nhìn ra đúng người thân.</p></div></li>
-        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-image"/></svg></div><div><span class="step-no">Bước 4</span><h3>Trả đủ, nhận file</h3><p>File nét gửi qua Zalo, in được ngay. Cần khung thì chúng tôi đặt in giúp.</p></div></li>
+        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-send"/></svg></div><div><span class="step-no">Bước 1</span><h3>Gửi ảnh qua Zalo</h3><p>Chụp hoặc scan tấm ảnh, kể vài dòng về người trong ảnh. Bên em xem và báo đúng mức giá, không mất tiền.</p></div></li>
+        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-eye"/></svg></div><div><span class="step-no">Bước 2</span><h3>Xem bản thử</h3><p>Bên em gửi bản thử có dấu mờ. Gia đình xem kỹ từng khuôn mặt, nhất là mắt và miệng.</p></div></li>
+        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-coin"/></svg></div><div><span class="step-no">Bước 3</span><h3>Ưng rồi mới cọc <span data-site="deposit">50%</span></h3><p>Chưa giống thì bên em sửa tiếp. Gia đình gật đầu mới đặt cọc.</p></div></li>
+        <li class="step"><div class="step-ico"><svg aria-hidden="true"><use href="#i-image"/></svg></div><div><span class="step-no">Bước 4</span><h3>Nhận file, trả phần còn lại</h3><p>File nét gửi qua Zalo, in được ngay. Cần in và đóng khung thì bên em đặt giúp, báo giá riêng.</p></div></li>
       </ol>
     </div>
   </section>
@@ -537,60 +541,60 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="orn" aria-hidden="true"><svg><use href="#i-lotus"/></svg></div>
-        <h2>Giá tính theo từng tấm ảnh</h2>
-        <p>Chưa biết chọn gói nào cũng không sao. Bạn gửi ảnh qua Zalo, chúng tôi xem rồi báo đúng gói. Xem ảnh không mất tiền.</p>
+        <h2>Giá theo mức hỏng của ảnh</h2>
+        <p>Không biết ảnh nhà mình thuộc mức nào cũng không sao. Gia đình gửi ảnh qua Zalo, bên em xem rồi báo đúng mức. Xem ảnh và báo giá không mất tiền.</p>
       </div>
 
       <div class="plans">
         <article class="plan">
-          <h3>Nét</h3>
-          <p class="for">Ảnh mờ, phai, ố vàng. Muốn tô màu lại cũng được.</p>
+          <h3>Ảnh Hỏng Nhẹ</h3>
+          <p class="for">Mờ, phai màu, ố vàng, xước nhỏ. Lên màu ảnh đen trắng cũng tính mức này.</p>
           <div class="price"><span class="num" data-price="net">149</span><span class="unit">nghìn đồng / ảnh</span></div>
           <ul class="feat">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Làm rõ nét, tẩy ố vàng, chỉnh sáng tối</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tô màu tự nhiên nếu bạn muốn</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Soát mắt, mũi, miệng bằng tay</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Xem bản thử trước khi trả đủ</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Làm sạch, làm nét, chỉnh lại sáng tối</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Lên màu tự nhiên, nếu gia đình muốn</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Kiểm mắt, mũi, miệng bằng tay</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Xem bản thử trước, ưng rồi mới cọc</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>File in được tới khổ 20×30</li>
           </ul>
-          <a class="btn btn-ghost js-zalo" href="#" data-plan="Nét">Chọn gói Nét</a>
+          <a class="btn btn-ghost js-zalo" href="#" data-plan="Ảnh Hỏng Nhẹ">Chọn mức Hỏng Nhẹ</a>
         </article>
 
         <article class="plan main">
-          <span class="badge">Nhiều nhà chọn nhất</span>
-          <h3>Hồi Sinh</h3>
-          <p class="for">Ảnh rách, mốc, gãy nếp, mất một góc nhỏ. Phần lớn ảnh cũ trong nhà là loại này.</p>
+          <span class="badge">Phần lớn ảnh cũ là mức này</span>
+          <h3>Ảnh Hỏng Nhiều</h3>
+          <p class="for">Rách, mốc loang, gãy nếp, mất góc. Phần lớn ảnh cũ trong nhà thuộc mức này.</p>
           <div class="price"><span class="num" data-price="hoiSinh">249</span><span class="unit">nghìn đồng / ảnh</span></div>
           <ul class="feat">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gồm mọi việc của gói Nét</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gồm mọi việc của mức Hỏng Nhẹ</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vá chỗ rách, tẩy mốc, xóa nếp gấp</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Dựng lại góc ảnh bị mất</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sửa tới khi cả nhà thấy giống</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sửa đến khi gia đình ưng</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>File in được tới khổ 30×40</li>
           </ul>
-          <a class="btn btn-primary js-zalo" href="#" data-plan="Hồi Sinh">
-            <svg aria-hidden="true"><use href="#i-chat"/></svg>Chọn gói Hồi Sinh
+          <a class="btn btn-primary js-zalo" href="#" data-plan="Ảnh Hỏng Nhiều">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg>Chọn mức Hỏng Nhiều
           </a>
         </article>
 
         <article class="plan">
-          <h3>Gia Bảo</h3>
-          <p class="for">Ảnh hỏng nặng, ảnh đông người, hoặc ảnh thờ cần làm kỹ từ đầu tới cuối.</p>
+          <h3>Ảnh Thờ Trọn Gói</h3>
+          <p class="for">Ảnh hỏng nặng, ảnh nhiều người, hoặc làm ảnh thờ cần làm kỹ từ đầu tới cuối.</p>
           <div class="price"><span class="num" data-price="giaBao">399</span><span class="unit">nghìn đồng / ảnh</span></div>
           <ul class="feat">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gồm mọi việc của gói Hồi Sinh</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cứu ảnh mất mảng lớn</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ảnh đông người: soát riêng từng gương mặt</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ảnh thờ: chỉnh áo, làm phông nền trang nghiêm</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Được làm trước, in được khổ lớn</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Gồm mọi việc của mức Hỏng Nhiều</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cứu ảnh mất mảng lớn, mất chi tiết</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Ảnh nhiều người: kiểm riêng từng gương mặt</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tách chân dung, thay nền trang nghiêm, chỉnh áo</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Được làm trước, file in được khổ lớn</li>
           </ul>
-          <a class="btn btn-ghost js-zalo" href="#" data-plan="Gia Bảo">Chọn gói Gia Bảo</a>
+          <a class="btn btn-ghost js-zalo" href="#" data-plan="Ảnh Thờ Trọn Gói">Chọn Ảnh Thờ Trọn Gói</a>
         </article>
       </div>
 
       <div class="price-notes">
-        <div class="note"><svg aria-hidden="true"><use href="#i-coin"/></svg><span><b>Cọc <span data-site="deposit">50%</span></b>, phần còn lại trả sau khi bạn đã xem bản thử. Không ưng thì không trả phần còn lại.</span></div>
-        <div class="note"><svg aria-hidden="true"><use href="#i-frame"/></svg><span><b>In ảnh, đóng khung</b> qua tiệm in quen của chúng tôi. Giá tùy khổ ảnh và loại khung, báo riêng.</span></div>
+        <div class="note"><svg aria-hidden="true"><use href="#i-coin"/></svg><span><b>Cọc sau khi duyệt.</b> Gia đình xem bản thử trước, ưng rồi mới cọc <span data-site="deposit">50%</span>. Phần còn lại trả khi nhận file.</span></div>
+        <div class="note"><svg aria-hidden="true"><use href="#i-frame"/></svg><span><b>In và khung tính riêng.</b> Giá theo khổ ảnh và loại khung, báo trước khi làm. Gia đình cứ hỏi tách tiền sửa ảnh, tiền in, tiền khung cho dễ tính.</span></div>
       </div>
     </div>
   </section>
@@ -622,23 +626,27 @@
         </details>
         <details>
           <summary>Ảnh rách mất một mảng có cứu được không?</summary>
-          <p>Mất góc nhỏ, mất phần nền hay phần áo thì dựng lại được. Nếu mất một phần gương mặt, chúng tôi xem trước và nói thật làm được tới đâu rồi mới nhận cọc.</p>
+          <p>Mất góc nhỏ, mất phần nền hay phần áo thì dựng lại được. Phần nào trên ảnh gốc còn rõ thì bên em giữ nguyên; phần nào đã mất hẳn thì phải dựng lại, nên có thể không giống hẳn — bên em nói rõ phần nào là dựng lại trước khi gia đình quyết. Mất một phần gương mặt thì bên em xem trước, nói thật làm được tới đâu rồi mới nhận.</p>
+        </details>
+        <details>
+          <summary>Ảnh mờ lắm có làm được không?</summary>
+          <p>Mặt quá nhỏ, hoặc mờ đến mức không còn thấy mắt, thì ít chi tiết để giữ đúng nét, làm ra dễ thành người khác. Gặp ca như vậy bên em nói thật để gia đình tìm thêm tấm khác, không nhận làm cho có.</p>
         </details>
         <details>
           <summary>Bao lâu thì xong?</summary>
-          <p>Thường <span data-site="turnaround">24-48 giờ</span> sau khi nhận cọc là có bản thử. Ảnh hỏng nặng hay đông người có thể lâu hơn, lúc báo giá chúng tôi sẽ nói rõ.</p>
+          <p>Thường <span data-site="turnaround">24-48 giờ</span> sau khi gia đình duyệt bản thử là có file. Ảnh hỏng nặng hay đông người có thể lâu hơn — lúc báo giá bên em nói rõ.</p>
         </details>
         <details>
           <summary>In và đóng khung được không?</summary>
-          <p>Được. File chúng tôi gửi in được ngay. Bạn muốn in sẵn kèm khung (khung ảnh thờ, khung để bàn) thì chúng tôi đặt qua tiệm in quen, giá báo riêng theo khổ ảnh và loại khung.</p>
+          <p>Được. File bên em gửi in được ngay. Gia đình muốn in sẵn kèm khung (khung ảnh thờ, khung để bàn, ép gỗ) thì bên em đặt qua tiệm in đối tác, giá báo riêng theo khổ ảnh và loại khung.</p>
         </details>
         <details>
           <summary>Thanh toán thế nào?</summary>
-          <p>Chuyển khoản. Bạn cọc <span data-site="deposit">50%</span> khi đồng ý báo giá. Phần còn lại trả sau khi đã xem bản thử và thấy ưng.</p>
+          <p>Chuyển khoản. Gia đình xem bản thử trước, ưng rồi mới cọc <span data-site="deposit">50%</span>. Nhận file xong trả phần còn lại. Không thuê bao, không phí ẩn.</p>
         </details>
         <details>
           <summary>Ảnh nhà tôi có bị đem đi đăng không?</summary>
-          <p>Không. Ảnh chỉ dùng để làm cho bạn. Muốn đăng làm mẫu, chúng tôi sẽ hỏi bạn trước. Nhận file xong, bạn bảo xóa là chúng tôi xóa.</p>
+          <p>Không. Ảnh chỉ dùng để làm cho gia đình. Muốn đăng làm mẫu, bên em hỏi trước. Nhận file xong, gia đình bảo xóa là bên em xóa.</p>
         </details>
       </div>
     </div>
@@ -649,7 +657,7 @@
     <div class="wrap order-grid">
       <div>
         <span class="eyebrow">Đặt nhanh</span>
-        <h2>Để lại vài dòng, chúng tôi nhắn lại qua Zalo</h2>
+        <h2>Để lại vài dòng, bên em nhắn lại qua Zalo</h2>
         <p class="lead">Điền mấy ô thông tin rồi bấm gửi. Zalo sẽ mở ra, tin nhắn đã soạn sẵn, bạn chỉ cần dán vào và gửi kèm ảnh.</p>
         <ul class="tips">
           <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Chụp ảnh chỗ sáng, đừng bật flash</li>
@@ -672,7 +680,7 @@
           <legend>Ảnh hỏng tới mức nào? <small>(chọn gần đúng là được)</small></legend>
           <div class="levels">
             <label class="level"><input type="radio" name="level" value="Hỏng nhẹ (mờ, phai, ố vàng)" data-plan="net"><span><i class="lv-t"><b>Hỏng nhẹ</b>: mờ, phai, ố vàng</i><em data-price-k="net"></em></span></label>
-            <label class="level"><input type="radio" name="level" value="Hỏng vừa (rách, mốc, gãy nếp, mất góc nhẹ)" data-plan="hoiSinh" checked><span><i class="lv-t"><b>Hỏng vừa</b>: rách, mốc, mất góc nhỏ</i><em data-price-k="hoiSinh"></em></span></label>
+            <label class="level"><input type="radio" name="level" value="Hỏng nhiều (rách, mốc, gãy nếp, mất góc)" data-plan="hoiSinh" checked><span><i class="lv-t"><b>Hỏng nhiều</b>: rách, mốc, mất góc</i><em data-price-k="hoiSinh"></em></span></label>
             <label class="level"><input type="radio" name="level" value="Hỏng nặng / nhiều người / ảnh thờ" data-plan="giaBao"><span><i class="lv-t"><b>Hỏng nặng</b>: đông người, ảnh thờ</i><em data-price-k="giaBao"></em></span></label>
           </div>
         </fieldset>
@@ -694,7 +702,7 @@
       <div>
         <a href="#" class="logo" aria-label="Về đầu trang"><span class="logo-mark" aria-hidden="true">HA</span><span class="logo-name" data-site="brand">Hoài Ảnh</span></a>
         <p style="margin-top:14px">Phục chế ảnh cũ và ảnh thờ, giữ đúng gương mặt người thân.</p>
-        <div class="privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><b style="color:#FFF8EC">Bảo mật ảnh gia đình.</b> Ảnh của bạn chỉ dùng để phục chế. Chúng tôi không đưa ảnh cho ai khác, không đăng khi chưa hỏi bạn, và xóa khi bạn yêu cầu.</span></div>
+        <div class="privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><b style="color:#FFF8EC">Bảo mật ảnh gia đình.</b> Ảnh của gia đình chỉ dùng để phục chế. Bên em không đưa ảnh cho ai khác, không đăng khi chưa hỏi, và xóa khi gia đình yêu cầu.</span></div>
       </div>
       <div>
         <h4>Liên hệ</h4>
@@ -775,7 +783,7 @@
     a.addEventListener('click', function(){
       var plan = a.getAttribute('data-plan');
       var msg = plan
-        ? 'Chào ' + S.brand + ', tôi muốn phục chế ảnh theo gói ' + plan + ' (' + S.prices[{'Nét':'net','Hồi Sinh':'hoiSinh','Gia Bảo':'giaBao'}[plan]] + 'k). Tôi gửi ảnh để anh/chị xem giúp.'
+        ? 'Chào ' + S.brand + ', tôi muốn phục chế ảnh, mức ' + plan + ' (' + S.prices[{'Ảnh Hỏng Nhẹ':'net','Ảnh Hỏng Nhiều':'hoiSinh','Ảnh Thờ Trọn Gói':'giaBao'}[plan]] + 'k). Tôi gửi ảnh để bên mình xem giúp.'
         : a.getAttribute('data-msg');
       copy(msg).then(function(){ showToast('Đã chép sẵn tin nhắn. Vào Zalo, bạn dán ra rồi gửi kèm ảnh.'); }, function(){});
     });
@@ -796,7 +804,7 @@
     if (!/^(\+?84|0)\d{9,10}$/.test(phone)) { setErr(form.elements.phone, 'e-phone', 'Số Zalo chưa đúng, bạn kiểm tra lại giúp (ví dụ 0912345678).'); ok = false; } else setErr(form.elements.phone, 'e-phone', '');
     if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
     var msg = 'Chào ' + S.brand + ', tôi là ' + name + ' (Zalo: ' + phone + ').\n'
-            + 'Tôi muốn phục chế ảnh. Mức hỏng: ' + lv.value + ', gói ' + {net:'Nét',hoiSinh:'Hồi Sinh',giaBao:'Gia Bảo'}[lv.getAttribute('data-plan')] + '.'
+            + 'Tôi muốn phục chế ảnh. Mức hỏng: ' + lv.value + ', mức giá ' + {net:'Ảnh Hỏng Nhẹ',hoiSinh:'Ảnh Hỏng Nhiều',giaBao:'Ảnh Thờ Trọn Gói'}[lv.getAttribute('data-plan')] + '.'
             + (note ? '\nGhi chú: ' + note : '')
             + '\nTôi gửi ảnh ngay sau tin này.';
     window.open(zaloUrl(), '_blank', 'noopener');
@@ -805,19 +813,13 @@
   });
   ['name','phone'].forEach(function(k){ form.elements[k].addEventListener('input', function(){ setErr(form.elements[k], 'e-' + k, ''); }); });
 
-  /* ---- Slider trước/sau (dùng lại: thêm thuộc tính data-ba) ---- */
+  /* ---- Slider trước/sau: thanh kéo native phủ toàn khung, kéo tới tận hai mép ---- */
   function initBA(root){
-    var range = root.querySelector('.ba-range'), dragging = false;
-    function set(p){ p = Math.max(0, Math.min(100, p)); root.style.setProperty('--pos', p + '%'); range.value = p; }
-    function fromEvent(e){ var r = root.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
-    root.addEventListener('pointerdown', function(e){
-      dragging = true; root.classList.add('dragging','touched');
-      root.setPointerCapture(e.pointerId); set(fromEvent(e));
-    });
-    root.addEventListener('pointermove', function(e){ if (dragging) { set(fromEvent(e)); } });
-    function end(){ dragging = false; root.classList.remove('dragging'); }
-    root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end);
+    var range = root.querySelector('.ba-range');
+    function set(p){ root.style.setProperty('--pos', p + '%'); }
     range.addEventListener('input', function(){ root.classList.add('touched'); set(+range.value); });
+    range.addEventListener('pointerdown', function(){ root.classList.add('dragging','touched'); });
+    ['pointerup','pointercancel'].forEach(function(ev){ range.addEventListener(ev, function(){ root.classList.remove('dragging'); }); });
     set(+range.value);
   }
 
